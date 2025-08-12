@@ -1,10 +1,10 @@
 // 参考 https://github.com/hunshcn/gh-proxy
-// https://edgeone.cloud.tencent.com/pages/document/165485994849755136
+//  https://edgeone.cloud.tencent.com/pages/document/165485994849755136
 'use strict'
 
 
 const ASSET_URL = ''
-const PREFIX = '/'
+const PREFIX = '/gh/'
 const Config = { jsdelivr: 0 }
 
 const whiteList = [] // 仅当包含这些片段才放行，例如 ['/username/']
