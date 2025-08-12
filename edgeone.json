@@ -1,24 +1,27 @@
 {
-    "redirects": [
-      { "source": "/old-path", "destination": "/new-path", "statusCode": 301 }
-    ],
-    "rewrites": [
-      { "source": "/api/*", "destination": "/api/proxy" }
-    ],
-    "headers": [
-      {
-        "source": "/*",
-        "headers": [
-          { "key": "X-Frame-Options", "value": "DENY" },
-          { "key": "X-Content-Type-Options", "value": "nosniff" }
-        ]
-      },
-      {
-        "source": "/assets/*",
-        "headers": [
-          { "key": "Cache-Control", "value": "public, max-age=31536000" }
-        ]
-      }
-    ]
-  }
-  
+  "rewrites": [
+    {
+      "source": "/*",
+      "destination": "/.edgeone/functions/index"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/*",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000"
+        }
+      ]
+    }
+  ]
+}
